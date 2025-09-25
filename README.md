@@ -29,7 +29,7 @@ npm install
 The collector server receives and logs telemetry data from your instrumented application.
 
 ```bash
-node collector-server.js
+npm run collector
 ```
 
 This will start the collector on `http://localhost:4318` and you should see:
@@ -42,7 +42,7 @@ Collector rodando em http://localhost:4318
 In a new terminal, start the instrumented dice rolling server:
 
 ```bash
-node --require ./instrumentation.ts dice-server.ts
+npm start
 ```
 
 This will start the dice server on `http://localhost:8080` and you should see:
