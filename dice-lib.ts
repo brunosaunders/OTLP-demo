@@ -3,7 +3,8 @@ import { trace, type Span} from '@opentelemetry/api';
 const tracer = trace.getTracer('dice-lib');
 
 const logNumber = async (n: number) => {
-  return tracer.startActiveSpan('logNumber', async (span: Span) => {
+  const tracer2 = trace.getTracer('dice-logger')
+  return tracer2.startActiveSpan('logNumber', async (span: Span) => {
     console.log(`Rolled: ${n}`);
     span.addEvent('number-rolled', { value: n });
 
